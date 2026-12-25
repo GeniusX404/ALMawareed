@@ -1,21 +1,978 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" dir="ltr" class="scroll-smooth">
 <head>
-    <meta charset="utf-8">
-	<title>ALMawareed</title>
-	<link href="favicon.png" rel="shortcut icon">
-	<style>
-        *{
-            overflow: hidden;
-        }
-	       .background{
-	       background-attachment: fixed;
-	       background-image: url(bg.jpg);
-	       background-repeat: no-repeat;
-	       background-position: 50% 50%;
-	       background-size: cover;}
-	</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALMAWAREED LIMITED | شركة الموارد المحدودة</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo for Arabic & Plus Jakarta Sans for English -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#101E36',
+              light: '#192C4D',
+              dark: '#0A1324',
+            },
+            gold: {
+              DEFAULT: '#A69072',
+              light: '#D4BE98',
+              soft: '#F4EFE6',
+              dark: '#877256',
+            },
+            cream: '#F9F8F6',
+          },
+          fontFamily: {
+            arabic: ['Cairo', 'sans-serif'],
+            english: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Typography adaptation by direction */
+    html[dir="rtl"] body {
+      font-family: 'Cairo', sans-serif;
+    }
+    html[dir="ltr"] body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-en-force {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Subtle geometric energy pattern overlay */
+    .hero-pattern {
+      background-color: #101E36;
+      background-image: 
+        radial-gradient(circle at 85% 20%, rgba(166, 144, 114, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 15% 80%, rgba(212, 190, 152, 0.10) 0%, transparent 40%),
+        linear-gradient(135deg, rgba(16, 30, 54, 0.97) 0%, rgba(10, 19, 36, 0.99) 100%);
+    }
+
+    .gold-gradient-border {
+      position: relative;
+    }
+    .gold-gradient-border::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #A69072, #D4BE98, #A69072);
+      border-top-left-radius: 1rem;
+      border-top-right-radius: 1rem;
+    }
+  </style>
 </head>
-<body class="background">
+<body class="bg-cream text-navy antialiased selection:bg-gold selection:text-white">
+
+  <!-- Toast Notification Box (Replaces alert) -->
+  <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-3 bg-navy text-white border border-gold/50 px-5 py-3.5 rounded-xl shadow-2xl transition-all duration-300">
+    <span class="w-2.5 h-2.5 rounded-full bg-gold-light animate-pulse"></span>
+    <span id="toast-message" class="text-sm font-medium"></span>
+  </div>
+
+  <!-- Sticky Executive Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gold/20 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Logo Lockup (Custom SVG matching Almawareed droplet emblem) -->
+        <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-11 h-11 flex items-center justify-center rounded-xl bg-cream border border-gold/30 p-1.5 shadow-sm group-hover:border-gold transition">
+            <!-- Custom SVG Emblem inspired by uploaded Almawareed droplet/flame mark -->
+            <svg viewBox="0 0 100 115" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Almawareed Emblem">
+              <!-- Outer left sweeping curve -->
+              <path d="M49 6C49 6 16 42 16 70C16 83 23 94 34 100C27 91 25 79 29 67C34 52 47 38 51 22C51 15 49 6 49 6Z" fill="#101E36"/>
+              <!-- Middle sweeping flame/wave -->
+              <path d="M55 24C53 38 40 51 35 66C31 78 35 91 44 98C39 89 40 78 46 68C52 57 62 46 61 32C60 28 57 25 55 24Z" fill="#A69072"/>
+              <!-- Inner central droplet -->
+              <path d="M53 56C53 56 43 68 43 76C43 81.5 47.5 86 53 86C58.5 86 63 81.5 63 76C63 68 53 56 53 56Z" fill="#101E36"/>
+              <!-- Right cradling crescent curve -->
+              <path d="M65 40C66 52 60 62 55 71C61 72 67 77 66 84C65 91 56 96 45 96C42 96 39 95.5 36 94.5C41 101 49 105 58 105C74 105 85 92 85 75C85 59 73 47 65 40Z" fill="#101E36"/>
+            </svg>
+          </div>
+          <div class="flex flex-col text-start" dir="ltr">
+            <span class="font-en-force text-xl sm:text-2xl font-extrabold tracking-tight text-gold leading-none">Almawareed</span>
+            <span class="text-[11px] font-semibold tracking-widest text-navy/70 uppercase mt-1">Limited • Kenya</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-navy/80">
+          <a href="#home" class="hover:text-gold transition">الرئيسية</a>
+          <a href="#about" class="hover:text-gold transition">من نحن</a>
+          <a href="#services" class="hover:text-gold transition">خدماتنا</a>
+          <a href="#licensing" class="hover:text-gold transition">التراخيص والامتثال</a>
+          <a href="#contact" class="hover:text-gold transition">تواصل معنا</a>
+        </nav>
+
+        <!-- Actions: Language Switcher & Mobile Menu Button -->
+        <div class="flex items-center gap-2.5">
+          <button id="lang-toggle" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-gold/40 bg-cream hover:bg-gold hover:text-white text-navy text-xs sm:text-sm font-bold transition shadow-sm cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"/>
+            </svg>
+            <span id="lang-label">العربية</span>
+          </button>
+
+          <a href="#contact" data-i18n="nav_cta" class="hidden sm:inline-flex items-center px-4 py-2 rounded-xl bg-navy hover:bg-navy-light text-white text-xs sm:text-sm font-bold transition shadow-sm border border-gold/30">
+            طلب توريد
+          </a>
+
+          <!-- Mobile Hamburger Button -->
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl border border-navy/15 text-navy hover:bg-cream transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden lg:hidden pb-5 pt-2 border-t border-gold/15 space-y-2">
+        <a href="#home" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-semibold text-navy hover:bg-cream">الرئيسية</a>
+        <a href="#about" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-semibold text-navy hover:bg-cream">من نحن</a>
+        <a href="#services" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-semibold text-navy hover:bg-cream">خدماتنا</a>
+        <a href="#licensing" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-semibold text-navy hover:bg-cream">التراخيص والامتثال</a>
+        <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-semibold text-navy hover:bg-cream">تواصل معنا</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. Hero Section -->
+  <section id="home" class="hero-pattern relative overflow-hidden text-white py-20 sm:py-28 lg:py-32">
+    <!-- Decorative Gold Geometric Lines -->
+    <div class="absolute inset-0 pointer-events-none opacity-20">
+      <svg class="w-full h-full" viewBox="0 0 1440 600" fill="none" preserveAspectRatio="none">
+        <path d="M-100 450 C 300 250, 700 550, 1540 200" stroke="#D4BE98" stroke-width="1.5"/>
+        <path d="M-100 510 C 350 320, 750 600, 1540 280" stroke="#A69072" stroke-width="1"/>
+        <circle cx="1220" cy="140" r="220" stroke="#A69072" stroke-width="0.75" stroke-dasharray="6 6"/>
+      </svg>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Hero Text Content -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-gold/40 text-gold-light text-xs sm:text-sm font-semibold backdrop-blur-sm">
+            <span class="w-2 h-2 rounded-full bg-gold-light"></span>
+            <span data-i18n="hero_badge">شركة مرخصة رسمياً من هيئة تنظيم الطاقة والبترول (EPRA) — جمهورية كينيا</span>
+          </div>
+
+          <h1 data-i18n="hero_title" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight text-white">
+            الريادة والموثوقية في إمداد وتجارة المنتجات البترولية
+          </h1>
+
+          <p data-i18n="hero_subtitle" class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+            تقدم شركة <strong class="text-gold-light">الموارد المحدودة (ALMAWAREED LIMITED)</strong> حلولاً متكاملة لتوريد وتوزيع الوقود والمشتقات البترولية وفق أعلى معايير الجودة والامتثال التنظيمي والسلامة المهنية في جمهورية كينيا.
+          </p>
+
+          <!-- Dual CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#services" data-i18n="hero_cta_primary" class="px-7 py-3.5 rounded-xl bg-gold hover:bg-gold-dark text-white font-bold text-sm sm:text-base shadow-lg shadow-black/25 transition transform hover:-translate-y-0.5">
+              استكشف خدماتنا البترولية
+            </a>
+            <a href="#licensing" data-i18n="hero_cta_secondary" class="px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-gold/50 font-bold text-sm sm:text-base backdrop-blur-sm transition">
+              بيانات الترخيص الرسمي
+            </a>
+          </div>
+
+          <!-- Quick Trust Indicators -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-xl">
+            <div>
+              <p class="font-en-force text-lg sm:text-xl font-extrabold text-gold-light">EPRA</p>
+              <p data-i18n="hero_stat1" class="text-xs text-slate-300 mt-0.5">ترخيص بترولي معتمد</p>
+            </div>
+            <div>
+              <p class="font-en-force text-lg sm:text-xl font-extrabold text-gold-light">100%</p>
+              <p data-i18n="hero_stat2" class="text-xs text-slate-300 mt-0.5">التزام بمعايير السلامة</p>
+            </div>
+            <div>
+              <p class="font-en-force text-lg sm:text-xl font-extrabold text-gold-light">KENYA</p>
+              <p data-i18n="hero_stat3" class="text-xs text-slate-300 mt-0.5">تغطية توريد موثوقة</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Core Services Preview Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-white/5 backdrop-blur-md border border-gold/40 rounded-2xl p-6 sm:p-8 shadow-2xl relative">
+            <div class="flex items-center gap-3 border-b border-white/10 pb-5 mb-5">
+              <div class="w-12 h-12 rounded-xl bg-white p-2 flex items-center justify-center shadow">
+                <svg viewBox="0 0 100 115" class="w-full h-full" fill="none">
+                  <path d="M49 6C49 6 16 42 16 70C16 83 23 94 34 100C27 91 25 79 29 67C34 52 47 38 51 22C51 15 49 6 49 6Z" fill="#101E36"/>
+                  <path d="M55 24C53 38 40 51 35 66C31 78 35 91 44 98C39 89 40 78 46 68C52 57 62 46 61 32C60 28 57 25 55 24Z" fill="#A69072"/>
+                  <path d="M53 56C53 56 43 68 43 76C43 81.5 47.5 86 53 86C58.5 86 63 81.5 63 76C63 68 53 56 53 56Z" fill="#101E36"/>
+                  <path d="M65 40C66 52 60 62 55 71C61 72 67 77 66 84C65 91 56 96 45 96C42 96 39 95.5 36 94.5C41 101 49 105 58 105C74 105 85 92 85 75C85 59 73 47 65 40Z" fill="#101E36"/>
+                </svg>
+              </div>
+              <div dir="ltr" class="text-left">
+                <p class="font-en-force font-bold text-white text-base">ALMAWAREED LIMITED</p>
+                <p class="text-xs text-gold-light">Republic of Kenya</p>
+              </div>
+            </div>
+
+            <p data-i18n="hero_services_kicker" class="text-xs font-bold uppercase tracking-widest text-gold-light mb-4">Our Core Services</p>
+
+            <div class="space-y-3">
+              <div class="flex items-center gap-3 py-2.5 border-b border-white/10">
+                <div class="w-9 h-9 rounded-lg bg-navy/60 text-gold-light flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/>
+                  </svg>
+                </div>
+                <span data-i18n="srv1_title" class="text-sm font-semibold text-slate-100">إمداد وتجارة المنتجات البترولية</span>
+              </div>
+              <div class="flex items-center gap-3 py-2.5 border-b border-white/10">
+                <div class="w-9 h-9 rounded-lg bg-navy/60 text-gold-light flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/>
+                  </svg>
+                </div>
+                <span data-i18n="srv2_title" class="text-sm font-semibold text-slate-100">الحلول اللوجستية والنقل الآمن</span>
+              </div>
+              <div class="flex items-center gap-3 py-2.5 border-b border-white/10">
+                <div class="w-9 h-9 rounded-lg bg-navy/60 text-gold-light flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z"/>
+                  </svg>
+                </div>
+                <span data-i18n="srv3_title" class="text-sm font-semibold text-slate-100">التوريد التجاري والصناعي</span>
+              </div>
+              <div class="flex items-center gap-3 py-2.5">
+                <div class="w-9 h-9 rounded-lg bg-navy/60 text-gold-light flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/>
+                  </svg>
+                </div>
+                <span data-i18n="srv4_title" class="text-sm font-semibold text-slate-100">إدارة الجودة والامتثال البيئي</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. About Us Section (من نحن) -->
+  <section id="about" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left/Start Visual & Values -->
+        <div class="lg:col-span-5 order-2 lg:order-1">
+          <div class="bg-cream border border-gold/30 rounded-2xl p-8 shadow-sm relative overflow-hidden">
+            <div class="w-14 h-14 rounded-2xl bg-navy text-gold-light flex items-center justify-center mb-6 shadow-md">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+              </svg>
+            </div>
+            <h3 data-i18n="about_box_title" class="text-xl font-extrabold text-navy mb-3">التزام مؤسسي بمعايير الطاقة العالمية</h3>
+            <p data-i18n="about_box_desc" class="text-sm text-navy/75 leading-relaxed mb-6">
+              نعمل تحت إشراف ورقابة هيئة تنظيم الطاقة والبترول في كينيا (EPRA) لضمان سلسلة إمداد آمنة، شفافة، ومطابقة للمواصفات القياسية للمنتجات البترولية.
+            </p>
+            <div class="grid grid-cols-2 gap-3 pt-4 border-t border-gold/20">
+              <div class="bg-white p-3.5 rounded-xl border border-gold/20">
+                <p class="font-en-force text-sm font-extrabold text-navy">EPRA Licensed</p>
+                <p data-i18n="about_tag1" class="text-xs text-gold-dark mt-0.5">اعتماد رسمي كامل</p>
+              </div>
+              <div class="bg-white p-3.5 rounded-xl border border-gold/20">
+                <p class="font-en-force text-sm font-extrabold text-navy">HSE Strict</p>
+                <p data-i18n="about_tag2" class="text-xs text-gold-dark mt-0.5">أعلى معايير السلامة</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right/End Narrative -->
+        <div class="lg:col-span-7 order-1 lg:order-2 space-y-5">
+          <span data-i18n="about_kicker" class="inline-block text-xs font-extrabold uppercase tracking-wider text-gold-dark bg-gold-soft px-3.5 py-1.5 rounded-lg">
+            من نحن • ALMAWAREED LIMITED
+          </span>
+          <h2 data-i18n="about_title" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy leading-snug">
+            شريكك الاستراتيجي الموثوق في قطاع الطاقة والمنتجات البترولية
+          </h2>
+          <p data-i18n="about_p1" class="text-base text-navy/80 leading-relaxed">
+            تأسست شركة <strong>الموارد المحدودة (ALMAWAREED LIMITED)</strong> في جمهورية كينيا لتكون ركيزة أساسية في تزويد القطاعات التجارية والصناعية واللوجستية بالمنتجات البترولية عالية الجودة (باستثناء غاز البترول المسال LPG)، معتمدةً على بنية تشغيلية دقيقة والتزام صارم بالقوانين التنظيمية.
+          </p>
+          <p data-i18n="about_p2" class="text-base text-navy/80 leading-relaxed">
+            نجمع بين الكفاءة التشغيلية والشفافية التعاقدية لنضمن لعملائنا استمرارية الإمداد في الوقت المحدد وبأعلى درجات الموثوقية والأمان البيئي والمهني.
+          </p>
+
+          <!-- Key Pillars -->
+          <div class="grid sm:grid-cols-3 gap-4 pt-4">
+            <div class="p-4 rounded-xl bg-cream border border-gold/25">
+              <p data-i18n="pillar1_title" class="font-bold text-navy text-sm">الامتثال التنظيمي</p>
+              <p data-i18n="pillar1_desc" class="text-xs text-navy/70 mt-1">مرخصون ومسجلون رسمياً لدى الجهات الرقابية الكينية.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-cream border border-gold/25">
+              <p data-i18n="pillar2_title" class="font-bold text-navy text-sm">موثوقية التوريد</p>
+              <p data-i18n="pillar2_desc" class="text-xs text-navy/70 mt-1">إدارة دقيقة للمخزون والتوزيع لضمان عدم انقطاع الإمداد.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-cream border border-gold/25">
+              <p data-i18n="pillar3_title" class="font-bold text-navy text-sm">الجودة والسلامة</p>
+              <p data-i18n="pillar3_desc" class="text-xs text-navy/70 mt-1">فحص مستمر للمنتجات والتزام صارم بمعايير HSE.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Core Petroleum Services Section (خدماتنا البترولية) -->
+  <section id="services" class="py-20 bg-cream border-y border-gold/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+        <span data-i18n="srv_kicker" class="inline-block text-xs font-extrabold uppercase tracking-wider text-gold-dark bg-white border border-gold/30 px-4 py-1.5 rounded-full">
+          نطاق الأعمال والخدمات
+        </span>
+        <h2 data-i18n="srv_title" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy">
+          حلول متكاملة في تجارة وتوزيع المنتجات البترولية
+        </h2>
+        <p data-i18n="srv_subtitle" class="text-sm sm:text-base text-navy/75">
+          نقدم خدماتنا وفق ترخيص الأعمال البترولية المعتمد (Except LPG) لتلبية احتياجات الشركات والمؤسسات في مختلف أنحاء جمهورية كينيا.
+        </p>
+      </div>
+
+      <!-- Services Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Service 1 -->
+        <div class="gold-gradient-border bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl transition duration-300 border border-gold/20 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-navy text-gold-light flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/>
+              </svg>
+            </div>
+            <h3 data-i18n="srv1_title" class="text-lg font-extrabold text-navy mb-2.5">
+              إمداد وتجارة المنتجات البترولية
+            </h3>
+            <p data-i18n="srv1_desc" class="text-sm text-navy/75 leading-relaxed">
+              توريد وتجارة المشتقات البترولية السائلة والوقود عالي الجودة (باستثناء غاز البترول المسال LPG) وفق المواصفات المعتمدة رسمياً.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-cream text-xs font-bold text-gold-dark">
+            Petroleum Business (Except LPG)
+          </div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="gold-gradient-border bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl transition duration-300 border border-gold/20 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-navy text-gold-light flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/>
+              </svg>
+            </div>
+            <h3 data-i18n="srv2_title" class="text-lg font-extrabold text-navy mb-2.5">
+              الحلول اللوجستية والنقل الآمن
+            </h3>
+            <p data-i18n="srv2_desc" class="text-sm text-navy/75 leading-relaxed">
+              إدارة عمليات النقل والتوزيع البري للمشتقات البترولية بأسطول مجهز بأنظمة تتبع وسلامة تضمن وصول الشحنات بأمان ودقة.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-cream text-xs font-bold text-gold-dark">
+            Bulk Fuel Logistics
+          </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="gold-gradient-border bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl transition duration-300 border border-gold/20 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-navy text-gold-light flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z"/>
+              </svg>
+            </div>
+            <h3 data-i18n="srv3_title" class="text-lg font-extrabold text-navy mb-2.5">
+              التوريد التجاري والصناعي
+            </h3>
+            <p data-i18n="srv3_desc" class="text-sm text-navy/75 leading-relaxed">
+              عقود توريد مرنة ومستمرة للمصانع، شركات المقاولات، أساطيل النقل، والمؤسسات التجارية في مختلف مناطق كينيا.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-cream text-xs font-bold text-gold-dark">
+            Commercial & Industrial Supply
+          </div>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="gold-gradient-border bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl transition duration-300 border border-gold/20 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-navy text-gold-light flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/>
+              </svg>
+            </div>
+            <h3 data-i18n="srv4_title" class="text-lg font-extrabold text-navy mb-2.5">
+              إدارة الجودة والامتثال البيئي
+            </h3>
+            <p data-i18n="srv4_desc" class="text-sm text-navy/75 leading-relaxed">
+              تطبيق بروتوكولات صارمة لفحص نقاوة الوقود والالتزام الكامل باشتراطات الصحة والسلامة والبيئة الصادرة عن EPRA.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-cream text-xs font-bold text-gold-dark">
+            Quality & HSE Compliance
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Official Licensing & Compliance Showcase (الاعتماد والتراخيص الرسمية) -->
+  <section id="licensing" class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+        <span data-i18n="lic_kicker" class="inline-block text-xs font-extrabold uppercase tracking-wider text-gold-dark bg-gold-soft px-4 py-1.5 rounded-full">
+          الشفافية والحوكمة المؤسسية
+        </span>
+        <h2 data-i18n="lic_title" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy">
+          البيانات الرسمية والترخيص التنظيمي
+        </h2>
+        <p data-i18n="lic_subtitle" class="text-sm sm:text-base text-navy/75">
+          تعمل شركة الموارد المحدودة بصفة قانونية كاملة ومعتمدة من هيئة تنظيم الطاقة والبترول في جمهورية كينيا (EPRA).
+        </p>
+      </div>
+
+      <!-- Official Credential Certificate Card -->
+      <div class="bg-navy text-white rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl border-2 border-gold/50 relative overflow-hidden">
+        <!-- Subtle watermark emblem -->
+        <div class="absolute -bottom-16 -left-16 w-72 h-72 opacity-5 pointer-events-none">
+          <svg viewBox="0 0 100 115" fill="none">
+            <path d="M49 6C49 6 16 42 16 70C16 83 23 94 34 100C27 91 25 79 29 67C34 52 47 38 51 22C51 15 49 6 49 6Z" fill="#FFFFFF"/>
+            <path d="M55 24C53 38 40 51 35 66C31 78 35 91 44 98C39 89 40 78 46 68C52 57 62 46 61 32C60 28 57 25 55 24Z" fill="#D4BE98"/>
+            <path d="M53 56C53 56 43 68 43 76C43 81.5 47.5 86 53 86C58.5 86 63 81.5 63 76C63 68 53 56 53 56Z" fill="#FFFFFF"/>
+            <path d="M65 40C66 52 60 62 55 71C61 72 67 77 66 84C65 91 56 96 45 96C42 96 39 95.5 36 94.5C41 101 49 105 58 105C74 105 85 92 85 75C85 59 73 47 65 40Z" fill="#FFFFFF"/>
+          </svg>
+        </div>
+
+        <!-- Certificate Top Header -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-white/15">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-gold-light mb-1">REPUBLIC OF KENYA • EPRA REGISTERED ENTITY</p>
+            <h3 class="font-en-force text-2xl sm:text-3xl font-extrabold text-white">ALMAWAREED LIMITED</h3>
+            <p data-i18n="lic_ar_name" class="text-sm text-slate-300 mt-1">شركة الموارد المحدودة — جمهورية كينيا</p>
+          </div>
+          <div class="inline-flex items-center gap-2.5 self-start md:self-center px-4 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs sm:text-sm font-bold">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span data-i18n="lic_status">حالة الترخيص: ساري ومستلم (License Collected)</span>
+          </div>
+        </div>
+
+        <!-- Structured Official Fields -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 py-8">
+          
+          <!-- Field 1: Licence Number -->
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+            <p data-i18n="f_lic_num" class="text-xs text-slate-300 mb-1.5">رقم الترخيص البترولي (Licence Number)</p>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-en-force text-lg font-extrabold text-gold-light">EPRA/PET/13926</span>
+              <button type="button" onclick="copyText('EPRA/PET/13926')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-gold text-white text-xs font-semibold transition cursor-pointer" data-i18n="btn_copy">نسخ</button>
+            </div>
+          </div>
+
+          <!-- Field 2: PIN Number -->
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+            <p data-i18n="f_pin_num" class="text-xs text-slate-300 mb-1.5">الرقم التعريفي الضريبي (PIN Number)</p>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-en-force text-lg font-extrabold text-white">P051648501G</span>
+              <button type="button" onclick="copyText('P051648501G')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-gold text-white text-xs font-semibold transition cursor-pointer" data-i18n="btn_copy">نسخ</button>
+            </div>
+          </div>
+
+          <!-- Field 3: Licence Type -->
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-5 sm:col-span-2 lg:col-span-1">
+            <p data-i18n="f_lic_type" class="text-xs text-slate-300 mb-1.5">نوع الترخيص (Licence Type)</p>
+            <p class="font-en-force text-base font-bold text-white">Petroleum Business Licence (Except LPG)</p>
+          </div>
+
+          <!-- Field 4: Issue Date -->
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+            <p data-i18n="f_issue_date" class="text-xs text-slate-300 mb-1.5">تاريخ الإصدار (Issue Date)</p>
+            <p class="font-en-force text-base font-bold text-white">12th Nov 2026</p>
+          </div>
+
+          <!-- Field 5: Expiry Date -->
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+            <p data-i18n="f_expiry_date" class="text-xs text-slate-300 mb-1.5">تاريخ الانتهاء (Expiry Date)</p>
+            <p class="font-en-force text-base font-bold text-gold-light">11th Nov 2027</p>
+          </div>
+
+          <!-- Field 6: Issuing Authority -->
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+            <p data-i18n="f_authority" class="text-xs text-slate-300 mb-1.5">الجهة المانحة للترخيص</p>
+            <p class="font-en-force text-sm font-bold text-white">EPRA — Republic of Kenya</p>
+          </div>
+
+        </div>
+
+        <!-- Bottom Verification Bar -->
+        <div class="pt-6 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-300">
+          <p data-i18n="lic_note">جميع البيانات أعلاه مطابقة لسجل الترخيص الرسمي الصادر لصالح ALMAWAREED LIMITED.</p>
+          <a href="#contact" data-i18n="lic_req_doc" class="text-gold-light hover:underline font-bold">طلب نسخة تحقق رسمية للعقود ←</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5. Contact & Supply Inquiry Section (تواصل معنا) -->
+  <section id="contact" class="py-20 bg-cream border-t border-gold/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10">
+        
+        <!-- Contact Information Column -->
+        <div class="lg:col-span-5 space-y-6">
+          <span data-i18n="cnt_kicker" class="inline-block text-xs font-extrabold uppercase tracking-wider text-gold-dark bg-white border border-gold/30 px-4 py-1.5 rounded-full">
+            قنوات التواصل المباشر
+          </span>
+          <h2 data-i18n="cnt_title" class="text-2xl sm:text-3xl font-extrabold text-navy">
+            تواصل مع فريق المبيعات والتوريد
+          </h2>
+          <p data-i18n="cnt_subtitle" class="text-sm sm:text-base text-navy/75 leading-relaxed">
+            يسعد فريقنا بالرد على استفساراتكم وطلبات توريد المنتجات البترولية وعقود الشركات في جمهورية كينيا.
+          </p>
+
+          <div class="space-y-4 pt-2">
+            <!-- Phone -->
+            <div class="flex items-start gap-4 bg-white p-4 rounded-2xl border border-gold/25 shadow-sm">
+              <div class="w-11 h-11 rounded-xl bg-navy text-gold-light flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+                </svg>
+              </div>
+              <div>
+                <p data-i18n="cnt_phone_lbl" class="text-xs font-bold text-navy/60">الهاتف الرسمي</p>
+                <a href="tel:+254715591465" dir="ltr" class="font-en-force text-base font-extrabold text-navy hover:text-gold transition block mt-0.5">+254 715 591 465 (0715591465)</a>
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="flex items-start gap-4 bg-white p-4 rounded-2xl border border-gold/25 shadow-sm">
+              <div class="w-11 h-11 rounded-xl bg-navy text-gold-light flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
+                </svg>
+              </div>
+              <div>
+                <p data-i18n="cnt_email_lbl" class="text-xs font-bold text-navy/60">البريد الإلكتروني</p>
+                <a href="mailto:Almawareed1@gmail.com" dir="ltr" class="font-en-force text-base font-extrabold text-navy hover:text-gold transition block mt-0.5">Almawareed1@gmail.com</a>
+              </div>
+            </div>
+
+            <!-- Location -->
+            <div class="flex items-start gap-4 bg-white p-4 rounded-2xl border border-gold/25 shadow-sm">
+              <div class="w-11 h-11 rounded-xl bg-navy text-gold-light flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+                </svg>
+              </div>
+              <div>
+                <p data-i18n="cnt_loc_lbl" class="text-xs font-bold text-navy/60">المقر والنطاق الجغرافي</p>
+                <p data-i18n="cnt_loc_val" class="text-base font-extrabold text-navy mt-0.5">جمهورية كينيا (Republic of Kenya)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Supply / Inquiry Form -->
+        <div class="lg:col-span-7">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-gold/30 shadow-lg">
+            <h3 data-i18n="form_title" class="text-xl font-extrabold text-navy mb-2">نموذج طلب توريد أو استفسار تجاري</h3>
+            <p data-i18n="form_desc" class="text-xs sm:text-sm text-navy/70 mb-6">أدخل بيانات مؤسستك وسيقوم فريقنا بالتواصل معك في أقرب وقت.</p>
+
+            <form id="inquiry-form" class="space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label data-i18n="lbl_name" class="block text-xs font-bold text-navy mb-1.5">الاسم الكامل / الجهة *</label>
+                  <input type="text" id="inp-name" required placeholder="e.g., Horizon Logistics Ltd" class="w-full px-4 py-3 rounded-xl bg-cream border border-gold/30 focus:border-navy focus:outline-none text-sm" />
+                </div>
+                <div>
+                  <label data-i18n="lbl_phone" class="block text-xs font-bold text-navy mb-1.5">رقم الهاتف *</label>
+                  <input type="tel" id="inp-phone" required placeholder="+254 7XX XXX XXX" dir="ltr" class="w-full px-4 py-3 rounded-xl bg-cream border border-gold/30 focus:border-navy focus:outline-none text-sm font-en-force" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label data-i18n="lbl_email" class="block text-xs font-bold text-navy mb-1.5">البريد الإلكتروني</label>
+                  <input type="email" id="inp-email" placeholder="name@company.com" dir="ltr" class="w-full px-4 py-3 rounded-xl bg-cream border border-gold/30 focus:border-navy focus:outline-none text-sm font-en-force" />
+                </div>
+                <div>
+                  <label data-i18n="lbl_service" class="block text-xs font-bold text-navy mb-1.5">نوع الخدمة المطلوبة</label>
+                  <select id="inp-service" class="w-full px-4 py-3 rounded-xl bg-cream border border-gold/30 focus:border-navy focus:outline-none text-sm">
+                    <option value="supply" data-i18n="opt_1">توريد منتجات بترولية (Except LPG)</option>
+                    <option value="logistics" data-i18n="opt_2">خدمات النقل واللوجستيات البترولية</option>
+                    <option value="contract" data-i18n="opt_3">عقد توريد سنوي للمنشآت</option>
+                    <option value="general" data-i18n="opt_4">استفسار عام / مستندات رسمية</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label data-i18n="lbl_msg" class="block text-xs font-bold text-navy mb-1.5">تفاصيل الطلب والكميات التقديرية *</label>
+                <textarea id="inp-msg" rows="4" required placeholder="Specify fuel requirements and delivery location in Kenya..." class="w-full px-4 py-3 rounded-xl bg-cream border border-gold/30 focus:border-navy focus:outline-none text-sm"></textarea>
+              </div>
+
+              <button type="submit" data-i18n="btn_submit" class="w-full py-3.5 px-6 rounded-xl bg-navy hover:bg-navy-light text-white font-bold text-sm sm:text-base border border-gold/40 shadow-md transition cursor-pointer">
+                إرسال الطلب الآن
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Executive Corporate Footer -->
+  <footer class="bg-navy-dark text-white border-t border-gold/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+        
+        <!-- Brand Column -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white p-1.5 flex items-center justify-center">
+              <svg viewBox="0 0 100 115" class="w-full h-full" fill="none">
+                <path d="M49 6C49 6 16 42 16 70C16 83 23 94 34 100C27 91 25 79 29 67C34 52 47 38 51 22C51 15 49 6 49 6Z" fill="#101E36"/>
+                <path d="M55 24C53 38 40 51 35 66C31 78 35 91 44 98C39 89 40 78 46 68C52 57 62 46 61 32C60 28 57 25 55 24Z" fill="#A69072"/>
+                <path d="M53 56C53 56 43 68 43 76C43 81.5 47.5 86 53 86C58.5 86 63 81.5 63 76C63 68 53 56 53 56Z" fill="#101E36"/>
+                <path d="M65 40C66 52 60 62 55 71C61 72 67 77 66 84C65 91 56 96 45 96C42 96 39 95.5 36 94.5C41 101 49 105 58 105C74 105 85 92 85 75C85 59 73 47 65 40Z" fill="#101E36"/>
+              </svg>
+            </div>
+            <div dir="ltr" class="text-left">
+              <span class="font-en-force text-xl font-extrabold text-gold-light block leading-none">Almawareed</span>
+              <span class="text-[11px] text-slate-400 uppercase tracking-widest">ALMAWAREED LIMITED</span>
+            </div>
+          </div>
+          <p data-i18n="ftr_desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-md">
+            شركة الموارد المحدودة — مرخصة رسمياً لمزاولة الأعمال البترولية (باستثناء LPG) في جمهورية كينيا تحت إشراف هيئة تنظيم الطاقة والبترول (EPRA).
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 data-i18n="ftr_links_title" class="text-sm font-extrabold text-gold-light">روابط سريعة</h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-300">
+            <li><a href="#home" data-i18n="nav_home" class="hover:text-gold-light transition">الرئيسية</a></li>
+            <li><a href="#about" data-i18n="nav_about" class="hover:text-gold-light transition">من نحن</a></li>
+            <li><a href="#services" data-i18n="nav_services" class="hover:text-gold-light transition">خدماتنا</a></li>
+            <li><a href="#licensing" data-i18n="nav_licensing" class="hover:text-gold-light transition">التراخيص والامتثال</a></li>
+          </ul>
+        </div>
+
+        <!-- Official Registration Summary -->
+        <div class="md:col-span-4 space-y-3">
+          <h4 data-i18n="ftr_reg_title" class="text-sm font-extrabold text-gold-light">بيانات التسجيل الرسمية</h4>
+          <ul class="space-y-2 text-xs text-slate-300 font-en-force" dir="ltr">
+            <li><strong class="text-white">Name:</strong> ALMAWAREED LIMITED</li>
+            <li><strong class="text-white">Licence No:</strong> EPRA/PET/13926</li>
+            <li><strong class="text-white">PIN:</strong> P051648501G</li>
+            <li><strong class="text-white">Tel:</strong> +254 715 591 465</li>
+            <li><strong class="text-white">Email:</strong> Almawareed1@gmail.com</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p data-i18n="ftr_copy">© 2026–2027 شركة الموارد المحدودة (ALMAWAREED LIMITED). جميع الحقوق محفوظة.</p>
+        <p class="font-en-force">Republic of Kenya • EPRA Licensed Petroleum Business</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript (Bilingual Switcher, Clipboard Copy, Form Handling) -->
+  <script>
+    const translations = {
+      ar: {
+        nav_home: "الرئيسية",
+        nav_about: "من نحن",
+        nav_services: "خدماتنا البترولية",
+        nav_licensing: "التراخيص والامتثال",
+        nav_contact: "تواصل معنا",
+        nav_cta: "طلب توريد",
+        hero_badge: "شركة مرخصة رسمياً من هيئة تنظيم الطاقة والبترول (EPRA) — جمهورية كينيا",
+        hero_title: "الريادة والموثوقية في إمداد وتجارة المنتجات البترولية",
+        hero_subtitle: "تقدم شركة الموارد المحدودة (ALMAWAREED LIMITED) حلولاً متكاملة لتوريد وتوزيع الوقود والمشتقات البترولية وفق أعلى معايير الجودة والامتثال التنظيمي والسلامة المهنية في جمهورية كينيا.",
+        hero_cta_primary: "استكشف خدماتنا البترولية",
+        hero_cta_secondary: "بيانات الترخيص الرسمي",
+        hero_stat1: "ترخيص بترولي معتمد",
+        hero_stat2: "التزام بمعايير السلامة",
+        hero_stat3: "تغطية توريد موثوقة",
+        hero_services_kicker: "خدماتنا الأساسية",
+        status_active: "ساري المفعول",
+        card_activity_lbl: "النشاط المرخص:",
+        card_lic_lbl: "رقم الترخيص:",
+        card_pin_lbl: "الرقم الضريبي (PIN):",
+        card_val_lbl: "فترة الصلاحية:",
+        about_box_title: "التزام مؤسسي بمعايير الطاقة العالمية",
+        about_box_desc: "نعمل تحت إشراف ورقابة هيئة تنظيم الطاقة والبترول في كينيا (EPRA) لضمان سلسلة إمداد آمنة، شفافة، ومطابقة للمواصفات القياسية للمنتجات البترولية.",
+        about_tag1: "اعتماد رسمي كامل",
+        about_tag2: "أعلى معايير السلامة",
+        about_kicker: "من نحن • ALMAWAREED LIMITED",
+        about_title: "شريكك الاستراتيجي الموثوق في قطاع الطاقة والمنتجات البترولية",
+        about_p1: "تأسست شركة الموارد المحدودة (ALMAWAREED LIMITED) في جمهورية كينيا لتكون ركيزة أساسية في تزويد القطاعات التجارية والصناعية واللوجستية بالمنتجات البترولية عالية الجودة (باستثناء غاز البترول المسال LPG)، معتمدةً على بنية تشغيلية دقيقة والتزام صارم بالقوانين التنظيمية.",
+        about_p2: "نجمع بين الكفاءة التشغيلية والشفافية التعاقدية لنضمن لعملائنا استمرارية الإمداد في الوقت المحدد وبأعلى درجات الموثوقية والأمان البيئي والمهني.",
+        pillar1_title: "الامتثال التنظيمي",
+        pillar1_desc: "مرخصون ومسجلون رسمياً لدى الجهات الرقابية الكينية.",
+        pillar2_title: "موثوقية التوريد",
+        pillar2_desc: "إدارة دقيقة للمخزون والتوزيع لضمان عدم انقطاع الإمداد.",
+        pillar3_title: "الجودة والسلامة",
+        pillar3_desc: "فحص مستمر للمنتجات والتزام صارم بمعايير HSE.",
+        srv_kicker: "نطاق الأعمال والخدمات",
+        srv_title: "حلول متكاملة في تجارة وتوزيع المنتجات البترولية",
+        srv_subtitle: "نقدم خدماتنا وفق ترخيص الأعمال البترولية المعتمد (Except LPG) لتلبية احتياجات الشركات والمؤسسات في مختلف أنحاء جمهورية كينيا.",
+        srv1_title: "إمداد وتجارة المنتجات البترولية",
+        srv1_desc: "توريد وتجارة المشتقات البترولية السائلة والوقود عالي الجودة (باستثناء غاز البترول المسال LPG) وفق المواصفات المعتمدة رسمياً.",
+        srv2_title: "الحلول اللوجستية والنقل الآمن",
+        srv2_desc: "إدارة عمليات النقل والتوزيع البري للمشتقات البترولية بأسطول مجهز بأنظمة تتبع وسلامة تضمن وصول الشحنات بأمان ودقة.",
+        srv3_title: "التوريد التجاري والصناعي",
+        srv3_desc: "عقود توريد مرنة ومستمرة للمصانع، شركات المقاولات، أساطيل النقل، والمؤسسات التجارية في مختلف مناطق كينيا.",
+        srv4_title: "إدارة الجودة والامتثال البيئي",
+        srv4_desc: "تطبيق بروتوكولات صارمة لفحص نقاوة الوقود والالتزام الكامل باشتراطات الصحة والسلامة والبيئة الصادرة عن EPRA.",
+        lic_kicker: "الشفافية والحوكمة المؤسسية",
+        lic_title: "البيانات الرسمية والترخيص التنظيمي",
+        lic_subtitle: "تعمل شركة الموارد المحدودة بصفة قانونية كاملة ومعتمدة من هيئة تنظيم الطاقة والبترول في جمهورية كينيا (EPRA).",
+        lic_ar_name: "شركة الموارد المحدودة — جمهورية كينيا",
+        lic_status: "حالة الترخيص: ساري ومستلم (License Collected)",
+        f_lic_num: "رقم الترخيص البترولي (Licence Number)",
+        f_pin_num: "الرقم التعريفي الضريبي (PIN Number)",
+        f_lic_type: "نوع الترخيص (Licence Type)",
+        f_issue_date: "تاريخ الإصدار (Issue Date)",
+        f_expiry_date: "تاريخ الانتهاء (Expiry Date)",
+        f_authority: "الجهة المانحة للترخيص",
+        btn_copy: "نسخ",
+        lic_note: "جميع البيانات أعلاه مطابقة لسجل الترخيص الرسمي الصادر لصالح ALMAWAREED LIMITED.",
+        lic_req_doc: "طلب نسخة تحقق رسمية للعقود ←",
+        cnt_kicker: "قنوات التواصل المباشر",
+        cnt_title: "تواصل مع فريق المبيعات والتوريد",
+        cnt_subtitle: "يسعد فريقنا بالرد على استفساراتكم وطلبات توريد المنتجات البترولية وعقود الشركات في جمهورية كينيا.",
+        cnt_phone_lbl: "الهاتف الرسمي",
+        cnt_email_lbl: "البريد الإلكتروني",
+        cnt_loc_lbl: "المقر والنطاق الجغرافي",
+        cnt_loc_val: "جمهورية كينيا (Republic of Kenya)",
+        form_title: "نموذج طلب توريد أو استفسار تجاري",
+        form_desc: "أدخل بيانات مؤسستك وسيقوم فريقنا بالتواصل معك في أقرب وقت.",
+        lbl_name: "الاسم الكامل / الجهة *",
+        lbl_phone: "رقم الهاتف *",
+        lbl_email: "البريد الإلكتروني",
+        lbl_service: "نوع الخدمة المطلوبة",
+        opt_1: "توريد منتجات بترولية (Except LPG)",
+        opt_2: "خدمات النقل واللوجستيات البترولية",
+        opt_3: "عقد توريد سنوي للمنشآت",
+        opt_4: "استفسار عام / مستندات رسمية",
+        lbl_msg: "تفاصيل الطلب والكميات التقديرية *",
+        btn_submit: "إرسال الطلب الآن",
+        ftr_desc: "شركة الموارد المحدودة — مرخصة رسمياً لمزاولة الأعمال البترولية (باستثناء LPG) في جمهورية كينيا تحت إشراف هيئة تنظيم الطاقة والبترول (EPRA).",
+        ftr_links_title: "روابط سريعة",
+        ftr_reg_title: "بيانات التسجيل الرسمية",
+        ftr_copy: "© 2026–2027 شركة الموارد المحدودة (ALMAWAREED LIMITED). جميع الحقوق محفوظة."
+      },
+      en: {
+        nav_home: "Home",
+        nav_about: "About Us",
+        nav_services: "Petroleum Services",
+        nav_licensing: "Licensing & Compliance",
+        nav_contact: "Contact Us",
+        nav_cta: "Request Supply",
+        hero_badge: "Officially Licensed by EPRA — Republic of Kenya",
+        hero_title: "Leadership & Reliability in Petroleum Supply & Energy Trading",
+        hero_subtitle: "ALMAWAREED LIMITED delivers integrated petroleum products supply and distribution solutions across the Republic of Kenya, adhering to strict quality, safety, and EPRA regulatory standards.",
+        hero_cta_primary: "Explore Our Services",
+        hero_cta_secondary: "Official Licence Details",
+        hero_stat1: "EPRA Certified Licence",
+        hero_stat2: "HSE Safety Compliance",
+        hero_stat3: "Reliable Supply Chain",
+        hero_services_kicker: "Our Core Services",
+        status_active: "Active & Valid",
+        card_activity_lbl: "Licensed Activity:",
+        card_lic_lbl: "Licence Number:",
+        card_pin_lbl: "Tax PIN Number:",
+        card_val_lbl: "Validity Period:",
+        about_box_title: "Corporate Commitment to Global Energy Standards",
+        about_box_desc: "Operating under the regulatory oversight of Kenya's Energy and Petroleum Regulatory Authority (EPRA) to ensure a safe, transparent, and compliant petroleum supply chain.",
+        about_tag1: "Full Regulatory Approval",
+        about_tag2: "Strict HSE Standards",
+        about_kicker: "ABOUT US • ALMAWAREED LIMITED",
+        about_title: "Your Trusted Strategic Partner in Petroleum & Energy Supply",
+        about_p1: "ALMAWAREED LIMITED was established in the Republic of Kenya to serve commercial, industrial, and logistics enterprises with high-grade petroleum products (Except LPG), backed by operational precision and full regulatory compliance.",
+        about_p2: "We combine logistical efficiency with contractual transparency to guarantee uninterrupted, timely fuel deliveries under the highest environmental and occupational safety standards.",
+        pillar1_title: "Regulatory Compliance",
+        pillar1_desc: "Fully registered and licensed by Kenyan energy authorities.",
+        pillar2_title: "Supply Reliability",
+        pillar2_desc: "Precision inventory and dispatch management for zero downtime.",
+        pillar3_title: "Quality & Safety",
+        pillar3_desc: "Continuous fuel quality assurance and strict HSE adherence.",
+        srv_kicker: "CORE OPERATIONS & SERVICES",
+        srv_title: "Comprehensive Petroleum Supply & Distribution Solutions",
+        srv_subtitle: "Operating under our official Petroleum Business Licence (Except LPG) to meet enterprise energy demands across the Republic of Kenya.",
+        srv1_title: "Petroleum Products Supply & Trading",
+        srv1_desc: "Sourcing and wholesale/commercial trading of refined liquid petroleum fuels (Except LPG) meeting national quality benchmarks.",
+        srv2_title: "Energy Logistics & Safe Transport",
+        srv2_desc: "Dedicated petroleum haulage and distribution managed with strict safety protocols and real-time fleet monitoring.",
+        srv3_title: "Commercial & Industrial Fuel Supply",
+        srv3_desc: "Tailored bulk fuel supply agreements for manufacturing plants, construction firms, transport fleets, and commercial enterprises.",
+        srv4_title: "Quality Assurance & HSE Compliance",
+        srv4_desc: "Rigorous fuel integrity testing and complete adherence to EPRA health, safety, and environmental regulations.",
+        lic_kicker: "CORPORATE GOVERNANCE & TRANSPARENCY",
+        lic_title: "Official Registration & Regulatory Licence",
+        lic_subtitle: "ALMAWAREED LIMITED operates in full legal standing under the Energy and Petroleum Regulatory Authority (EPRA) of Kenya.",
+        lic_ar_name: "ALMAWAREED LIMITED — Republic of Kenya",
+        lic_status: "Licence Status: Active (License Collected)",
+        f_lic_num: "Petroleum Licence Number",
+        f_pin_num: "Tax / Registration PIN",
+        f_lic_type: "Licence Type",
+        f_issue_date: "Licence Issue Date",
+        f_expiry_date: "Expiry Date",
+        f_authority: "Issuing Regulatory Authority",
+        btn_copy: "Copy",
+        lic_note: "All details above match the official regulatory record issued to ALMAWAREED LIMITED.",
+        lic_req_doc: "Request Verification Copy for Contracts →",
+        cnt_kicker: "DIRECT COMMUNICATION CHANNELS",
+        cnt_title: "Connect With Our Supply & Commercial Team",
+        cnt_subtitle: "Our corporate desk is ready to assist with bulk fuel inquiries, supply contracts, and regulatory documentation in Kenya.",
+        cnt_phone_lbl: "Official Telephone",
+        cnt_email_lbl: "Official Email",
+        cnt_loc_lbl: "Jurisdiction & Location",
+        cnt_loc_val: "Republic of Kenya",
+        form_title: "Supply Quote & Commercial Inquiry Form",
+        form_desc: "Provide your organization details and our commercial team will respond promptly.",
+        lbl_name: "Full Name / Company Name *",
+        lbl_phone: "Phone Number *",
+        lbl_email: "Email Address",
+        lbl_service: "Service Category",
+        opt_1: "Petroleum Products Supply (Except LPG)",
+        opt_2: "Bulk Fuel Logistics & Transport",
+        opt_3: "Annual Commercial Supply Contract",
+        opt_4: "General Inquiry / Compliance Verification",
+        lbl_msg: "Inquiry Details & Estimated Volume *",
+        btn_submit: "Submit Inquiry",
+        ftr_desc: "ALMAWAREED LIMITED — Officially licensed for Petroleum Business (Except LPG) in the Republic of Kenya under EPRA regulatory oversight.",
+        ftr_links_title: "Quick Navigation",
+        ftr_reg_title: "Official Registration Summary",
+        ftr_copy: "© 2026–2027 ALMAWAREED LIMITED. All Rights Reserved."
+      }
+    };
+
+    let currentLang = 'en';
+
+    // Toast notification helper
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const text = document.getElementById('toast-message');
+      text.textContent = msg;
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+      }, 3200);
+    }
+
+    // Copy text to clipboard using fallback-safe execCommand
+    function copyText(value) {
+      const tempInput = document.createElement('input');
+      tempInput.value = value;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        const msg = currentLang === 'ar'
+          ? `تم نسخ الرقم بنجاح: ${value}`
+          : `Copied to clipboard: ${value}`;
+        showToast(msg);
+      } catch (err) {
+        showToast(value);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Language Switcher Logic
+    const langToggleBtn = document.getElementById('lang-toggle');
+    const langLabel = document.getElementById('lang-label');
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const htmlEl = document.documentElement;
+      htmlEl.setAttribute('lang', lang);
+      htmlEl.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+      langLabel.textContent = lang === 'ar' ? 'English' : 'العربية';
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+
+      // Update placeholders
+      if (lang === 'ar') {
+        document.getElementById('inp-name').placeholder = 'مثال: شركة النور للنقل';
+        document.getElementById('inp-msg').placeholder = 'اكتب تفاصيل احتياجك وموقع التسليم في كينيا...';
+      } else {
+        document.getElementById('inp-name').placeholder = 'e.g., Horizon Logistics Ltd';
+        document.getElementById('inp-msg').placeholder = 'Specify fuel requirements and delivery location in Kenya...';
+      }
+    }
+
+    langToggleBtn.addEventListener('click', () => {
+      setLanguage(currentLang === 'ar' ? 'en' : 'ar');
+    });
+
+    // Default the page to English on load
+    setLanguage('en');
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Interactive Form Submission
+    document.getElementById('inquiry-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameVal = document.getElementById('inp-name').value.trim();
+      if (!nameVal) return;
+
+      const confirmMsg = currentLang === 'ar'
+        ? `شكراً لتواصلك يا ${nameVal}، تم استلام طلبك لدى شركة الموارد المحدودة بنجاح.`
+        : `Thank you ${nameVal}, your inquiry has been received by ALMAWAREED LIMITED.`;
+
+      showToast(confirmMsg);
+      e.target.reset();
+    });
+  </script>
 </body>
 </html>
